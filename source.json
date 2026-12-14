@@ -1,17 +1,17 @@
 {
   "name": "Shousef's VPM Listing",
   "id": "com.shousef.vpm",
-  "url": "https://shousef.github.io/vpm/index.json",
+  "url": "https://shousef.github.io/Shousef-Weapon-Setup-Script/index.json",
   "author": {
     "name": "Shousef",
-    "url": "https://github.com/USERNAME"
+    "url": "https://github.com/Shousef"
   },
   "description": "Shousef's Weapon Setup Script and other VRChat tools.",
   "infoLink": {
-    "url": "https://github.com/USERNAME/vpm",
+    "url": "https://github.com/Shousef/Shousef-Weapon-Setup-Script",
     "text": "View on GitHub"
   },
   "githubRepos": [
-    "USERNAME/vpm"
+    "Shousef/Shousef-Weapon-Setup-Script"
   ]
 }
