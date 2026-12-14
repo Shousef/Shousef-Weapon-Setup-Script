@@ -5,29 +5,44 @@
 <title>Add Shousef's VPM Listing</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  body { margin: 0; background: #d6d6d6; font-family: "Segoe UI", system-ui, sans-serif; color: #1f1f1f; }
-  header { background: #0e0e0e; color: #fff; text-align: center; padding: 18px 12px; border-bottom: 3px solid #0b8cd8; letter-spacing: 2px; font-size: 20px; }
-  main { max-width: 640px; margin: 24px auto; background: #fbfbfb; border: 1px solid rgba(0,0,0,.2); padding: 20px 24px; position: relative; }
-  h1 { font-size: 18px; letter-spacing: 1px; text-transform: uppercase; margin: 0 0 12px; }
-  a.button { display: inline-block; background: #0b8cd8; color: #fff; text-decoration: none; padding: 10px 18px; margin: 6px 8px 6px 0; letter-spacing: 1px; }
-  code { background: #ececec; padding: 2px 6px; word-break: break-all; }
-  p { line-height: 1.5; }
+  @font-face { font-family: "Michroma"; src: url("fonts/Michroma-Regular.ttf") format("truetype"); font-display: swap; }
+  :root { --bg: #d6d6d6; --panel: #fbfbfb; --line: rgba(0,0,0,.2); --bracket: rgba(0,0,0,.6); --ink: #0a0a0a; --text: #1f1f1f; --muted: rgba(0,0,0,.5); --accent: #066aa8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #383838; --panel: #202020; --line: rgba(255,255,255,.22); --bracket: rgba(255,255,255,.75); --ink: #f2f2f2; --text: #e6e6e6; --muted: rgba(255,255,255,.5); --accent: #0b8cd8; } }
+  body { margin: 0; background: var(--bg); font-family: "Segoe UI", system-ui, sans-serif; color: var(--text); }
+  header { background: #0e0e0e; color: #fff; text-align: center; padding: 16px 12px 14px; border-bottom: 3px solid #0b8cd8; font-family: "Michroma", sans-serif; }
+  header .title { font-size: 20px; letter-spacing: 1px; }
+  header .sub { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; color: rgba(255,255,255,.6); margin-top: 4px; }
+  .card { max-width: 640px; margin: 24px auto; background: var(--panel); border: 1px solid var(--line); padding: 8px 22px 18px; position: relative; }
+  .brackets::before, .brackets::after, .brackets > .b1, .brackets > .b2 { content: ""; position: absolute; width: 7px; height: 7px; border-color: var(--bracket); border-style: solid; }
+  .brackets::before { top: 3px; left: 3px; border-width: 1px 0 0 1px; }
+  .brackets::after { top: 3px; right: 3px; border-width: 1px 1px 0 0; }
+  .brackets > .b1 { bottom: 3px; left: 3px; border-width: 0 0 1px 1px; }
+  .brackets > .b2 { bottom: 3px; right: 3px; border-width: 0 1px 1px 0; }
+  h1 { font-family: "Michroma", sans-serif; font-weight: normal; font-size: 22px; color: var(--ink); text-transform: uppercase; margin: 10px 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  p { line-height: 1.55; }
+  .muted { color: var(--muted); font-size: 14px; }
+  code { background: rgba(127,127,127,.15); padding: 3px 7px; word-break: break-all; font-size: 13px; }
+  a.button { display: inline-block; position: relative; background: var(--accent); color: #fff; text-decoration: none; padding: 12px 22px; margin: 4px 0; font-family: "Michroma", sans-serif; font-size: 13px; letter-spacing: .5px; text-transform: uppercase; }
+  a.button.brackets::before, a.button.brackets::after, a.button.brackets > .b1, a.button.brackets > .b2 { border-color: rgba(255,255,255,.75); width: 6px; height: 6px; }
+  a.button:hover { filter: brightness(1.12); }
 </style>
 </head>
 <body>
-<header>SHOUSEF'S WEAPON SETUP SCRIPT</header>
-<main>
-  <h1>Add to VCC / ALCOM</h1>
-  <p>VCC should open and ask to add the repository. If nothing happens, click a button below, or add this URL by hand in VCC or ALCOM (Settings &gt; Packages &gt; Add Repository):</p>
+<header>
+  <div class="title">SHOUSEF'S WEAPON SETUP SCRIPT</div>
+  <div class="sub">Add to VCC / ALCOM</div>
+</header>
+<main class="card brackets"><span class="b1"></span><span class="b2"></span>
+  <h1>Add Repository</h1>
+  <p>VCC or ALCOM should open and ask to add the repository. If nothing happens, click the button below, or add this URL by hand in VCC or ALCOM (Settings &gt; Packages &gt; Add Repository):</p>
   <p><code id="url">https://shousef.github.io/Shousef-Weapon-Setup-Script/index.json</code></p>
-  <p><a class="button" id="vcc" href="#">Open VCC</a><a class="button" id="alcom" href="#">Open ALCOM</a></p>
-  <p lang="ja">VCC が開いてリポジトリの追加を確認します。開かない場合は上のボタンを押すか、上の URL を VCC / ALCOM の Settings &gt; Packages &gt; Add Repository に追加してください。</p>
+  <p><a class="button brackets" id="vcc" href="#"><span class="b1"></span><span class="b2"></span>Open VCC / ALCOM</a></p>
+  <p class="muted" lang="ja">VCC または ALCOM が開いてリポジトリの追加を確認します。開かない場合は上のボタンを押すか、上の URL を VCC / ALCOM の Settings &gt; Packages &gt; Add Repository に追加してください。</p>
 </main>
 <script>
   var listing = document.getElementById("url").textContent;
   var vcc = "vcc://vpm/addRepo?url=" + encodeURIComponent(listing);
   document.getElementById("vcc").href = vcc;
-  document.getElementById("alcom").href = "alcom://vpm/addRepo?url=" + encodeURIComponent(listing);
   window.location.href = vcc;
 </script>
 </body>
