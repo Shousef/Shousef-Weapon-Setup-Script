@@ -1,43 +1,80 @@
-# VPM Package Listing Template
+<p align="center">
+  <a href="https://shousef.github.io/Shousef-Weapon-Setup-Script/redirect.html"><img src="Docs/readme/button-vcc.png" alt="Add to VCC / ALCOM" width="260"></a>
+  <a href="https://shousef.booth.pm/items/8946228"><img src="Docs/readme/button-booth.png" alt="BOOTH" width="260"></a>
+  <a href="https://github.com/Shousef/Shousef-Weapon-Setup-Script/releases"><img src="Docs/readme/button-releases.png" alt="Releases" width="260"></a>
+</p>
 
-Starter for making your own Package Listings, including automation for building and publishing them.
+<p align="center"><a href="#日本語">日本語はこちら</a></p>
 
-Once you're all set up, you'll be able to update the [`source.json`](source.json) file, and generate a listing which works in the VPM for delivering updates for all the listed packages.
+<picture><source media="(prefers-color-scheme: dark)" srcset="Docs/readme/install-dark.png"><img src="Docs/readme/install-light.png" alt="Install" width="880"></picture>
 
-## ▶ Getting Started
+**From BOOTH (easiest)**
+1. Download the installer from [BOOTH](https://shousef.booth.pm/items/8946228).
+2. Drag `Shousef's Weapon Setup Script Installer.unitypackage` into your Unity project.
+3. Open **Shousef > Weapon Setup Script > Install** and click **Install** on the newest version.
 
-* Press [![Use This Template](https://user-images.githubusercontent.com/737888/185467681-e5fdb099-d99f-454b-8d9e-0760e5a6e588.png)](https://github.com/vrchat-community/template-package-listing/generate)
-to start a new GitHub project based on this template, and follow the directions there. 
-  * Choose a fitting repository name and description.
-  * Set the visibility to 'Public'. You can also choose 'Private' and change it later.
-  * You don't need to select 'Include all branches.'
-* Edit this project on GitHub in your web browser, or clone it repository locally using Git.
-  * If you're unfamiliar with Git and GitHub, [visit GitHub's documentation](https://docs.github.com/en/get-started/quickstart/).
-  
-## Setting up the Automation
+**With VCC or ALCOM**
+1. Click **Add to VCC / ALCOM** above, or add this repository by hand:
+   `https://shousef.github.io/Shousef-Weapon-Setup-Script/index.json`
+2. Open your project and add **Shousef's Weapon Setup Script**.
 
-You'll need to edit some of the files in this template, starting with [`source.json`](source.json):
-- Fill out general information about your listing, such as the [`name`](source.json#L2), [`id`](source.json#L3), [`author`](source.json#L5), [`description`](source.json#L10), etc.
-- Make sure to update the ["url"](source.json#L4) field on line 4, replacing "vrchat-community" with your GitHub username, and "template-package-listing" with your repo name. This is the link that will be used to download your listing once it's published by GitHub. For example, the user "thupper" who made a repo called "thupper-listing" would update the url to "https://thupper.github.io/thupper-listing/index.json".
-- Update the "url" within ["infoLink"](source.json#L11) (on line 11) with the url of this new repo you've created.
-- If you'd like to include packages hosted on GitHub, specify them in [`githubRepos`](source.json#L16).
-- If you'd like to include packages hosted elsewhere as a `.zip` file, specify them in [`packages`](source.json#L19).
-  - You can safely remove either [`githubRepos`](source.json#L16) or [`packages`](source.json#L19) if you're not using them. 
-- Finally, go to the "Settings" page for your repo, then choose "Pages", and look for the heading "Build and deployment". Change the "Source" dropdown from "Deploy from a branch" to "GitHub Actions".
+<picture><source media="(prefers-color-scheme: dark)" srcset="Docs/readme/updating-dark.png"><img src="Docs/readme/updating-light.png" alt="Updating" width="880"></picture>
 
-## 📃 Rebuilding the Listing
+Open **Shousef > Weapon Setup Script > Versions**. It lists every release and pre-release - update, go back to an older version, or try a pre-release from there. VCC and ALCOM show updates too.
 
-Whenever you make a change to the `main` branch, or when you trigger it manually, the 'Build Repo Listing' action will make a new index of all the releases available and publish them as a website hosted fore free on GitHub Pages. This listing can be used by the VPM to keep your package up to date, and the generated index page can serve as a simple landing page with info for your package. The URL for your package will be in the format https://username.github.io/repo-name.
+Nothing updates or pops up on its own. Your **Saves** and **Generated** folders stay in `Assets/Shousef's Weapon Setup Script`, and the Saves folder is backed up to `Shousef's Weapon Setup Backups` next to your project before every switch.
 
-## 🏠 Customizing the Landing Page
+<picture><source media="(prefers-color-scheme: dark)" srcset="Docs/readme/from-v3-dark.png"><img src="Docs/readme/from-v3-light.png" alt="Coming From v3" width="880"></picture>
 
-The contents of the `Website` directory can be customized to change the appearance of the landing page. Most of the information will be automatically filled in with information from [`source.json`](source.json). Customizing the landing page by hand is not required.
+Import the installer into the same project. When you install, the old script files in `Assets/Shousef's Weapon Setup Script` move to `Shousef's Weapon Setup Backups`, and your Saves and Generated folders stay where they are.
 
-## Technical Stuff
+<picture><source media="(prefers-color-scheme: dark)" srcset="Docs/readme/requirements-dark.png"><img src="Docs/readme/requirements-light.png" alt="Requirements" width="880"></picture>
 
-You are welcome to make your own changes to the automation process to make it fit your needs, and you can create Pull Requests if you have some changes you think we should adopt. Here's some more info on the included automation:
+- Unity 2022.3
+- VRChat Avatars SDK 3.7 or newer
+- VRCFury or Modular Avatar (optional, for exporting)
 
-### Build Listing
-[build-listing.yml](.github/workflows/build-listing.yml)
+<picture><source media="(prefers-color-scheme: dark)" srcset="Docs/readme/credits-dark.png"><img src="Docs/readme/credits-light.png" alt="Credits & Terms" width="880"></picture>
 
-This is a composite action which builds a vpm-compatible [Repo Listing](https://vcc.docs.vrchat.com/vpm/repos) based on the items you've added to your [`source.json`](source.json) file. you've created. In order to find all your releases and combine them into a listing, it checks out [another repository](https://github.com/vrchat-community/package-list-action) which has a [Nuke](https://nuke.build/) project which includes the VPM core lib to have access to its types and methods. This project will be expanded to include more functionality in the future - for now, the action just calls its `BuildRepoListing` target, which calls `RebuildHomePage` when it completes. If you wanted to make an action that just rebuilds the home page, you could call that directly instead - just copy the existing call and replace the target names.
+Terms of use: see the [BOOTH page](https://shousef.booth.pm/items/8946228) and `Terms of Use.txt` in the package.
+
+Fonts, licensed under the SIL Open Font License 1.1 (licenses in `Rescources/Fonts`):
+Michroma (The Michroma Project Authors), Bitcount Single / Prop Single (Petr van Blokland, TYPETR), Special Gothic Expanded One (The Special Gothic Project Authors), Orbitron (The Orbitron Project Authors), DSEG7 Classic (keshikan).
+
+* * *
+
+<h2 id="日本語">日本語</h2>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="Docs/readme/jp-install-dark.png"><img src="Docs/readme/jp-install-light.png" alt="インストール" width="880"></picture>
+
+**BOOTH から（いちばん簡単）**
+1. [BOOTH](https://shousef.booth.pm/items/8946228) からインストーラーをダウンロードします。
+2. `Shousef's Weapon Setup Script Installer.unitypackage` を Unity プロジェクトにドラッグします。
+3. **Shousef > Weapon Setup Script > Install** を開き、最新バージョンの **Install** を押します。
+
+**VCC / ALCOM で**
+1. 上の **Add to VCC / ALCOM** を押すか、次のリポジトリを手動で追加します:
+   `https://shousef.github.io/Shousef-Weapon-Setup-Script/index.json`
+2. プロジェクトを開いて **Shousef's Weapon Setup Script** を追加します。
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="Docs/readme/jp-updating-dark.png"><img src="Docs/readme/jp-updating-light.png" alt="アップデート" width="880"></picture>
+
+**Shousef > Weapon Setup Script > Versions** を開くと、すべてのリリースとプレリリースが表示されます。アップデート、古いバージョンへの切り替え、プレリリースの試用ができます。VCC や ALCOM でもアップデートが表示されます。
+
+自動でアップデートしたりポップアップが出たりすることはありません。**Saves** と **Generated** は `Assets/Shousef's Weapon Setup Script` に残り、切り替える前に Saves フォルダーがプロジェクトの隣の `Shousef's Weapon Setup Backups` にバックアップされます。
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="Docs/readme/jp-from-v3-dark.png"><img src="Docs/readme/jp-from-v3-light.png" alt="v3 からの移行" width="880"></picture>
+
+同じプロジェクトにインストーラーをインポートしてください。インストールすると `Assets/Shousef's Weapon Setup Script` の古いスクリプトファイルは `Shousef's Weapon Setup Backups` に移動し、Saves と Generated はそのまま残ります。
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="Docs/readme/jp-requirements-dark.png"><img src="Docs/readme/jp-requirements-light.png" alt="動作環境" width="880"></picture>
+
+- Unity 2022.3
+- VRChat Avatars SDK 3.7 以降
+- VRCFury または Modular Avatar（任意・エクスポート用）
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="Docs/readme/jp-credits-dark.png"><img src="Docs/readme/jp-credits-light.png" alt="クレジット・利用規約" width="880"></picture>
+
+利用規約は [BOOTH のページ](https://shousef.booth.pm/items/8946228) とパッケージ内の `Terms of Use.txt` を確認してください。
+
+フォントは SIL Open Font License 1.1 で提供されています（ライセンスは `Rescources/Fonts` に同梱）: Michroma、Bitcount Single / Prop Single、Special Gothic Expanded One、Orbitron、DSEG7 Classic。
