@@ -1,4 +1,4 @@
-<p align="center"><img src="README Banner.gif" alt="Shousef's Weapon Setup Script/Docs/readme" width="100%"></p>
+<p align="center"><img src="Docs/readme/README%20Banner.gif" alt="Shousef's Weapon Setup Script" width="100%"></p>
 <p align="center">
   <a href="https://shousef.github.io/Shousef-Weapon-Setup-Script/redirect.html"><img src="Docs/readme/button-vcc.png" alt="Add to VCC / ALCOM" width="260"></a>
   <a href="https://shousef.booth.pm/items/8946228"><img src="Docs/readme/button-booth.png" alt="BOOTH" width="260"></a>
